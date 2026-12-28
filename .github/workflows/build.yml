@@ -1,0 +1,23 @@
+name: Build DMG
+on: workflow_dispatch
+
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          cmake --build build --config Release --parallel 3
+      - name: DMG erstellen
+        run: |
+          mkdir dmg
+          cp -R build/YolaClipper_artefacts/Release/VST3/*.vst3 dmg/
+          cp -R build/YolaClipper_artefacts/Release/AU/*.component dmg/
+          for p in dmg/*; do codesign --force --deep -s - "$p"; done
+          hdiutil create -volname "Yola Clipper" -srcfolder dmg -format UDZO YolaClipper.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YolaClipper-DMG
+          path: YolaClipper.dmg
