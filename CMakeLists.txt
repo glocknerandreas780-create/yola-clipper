@@ -14,8 +14,8 @@ juce_add_plugin(YolaClipper
     FORMATS VST3 AU
     COPY_PLUGIN_AFTER_BUILD TRUE)
 
-juce_add_binary_data(YolaData SOURCES Assets/bg.png Assets/knob.png)
-target_sources(YolaClipper PRIVATE Source/Plugin.cpp)
+juce_add_binary_data(YolaData SOURCES bg.png knob.png)
+target_sources(YolaClipper PRIVATE Plugin.cpp)
 target_compile_definitions(YolaClipper PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(YolaClipper PRIVATE YolaData juce::juce_audio_utils juce::juce_dsp
     PUBLIC juce::juce_recommended_config_flags)
